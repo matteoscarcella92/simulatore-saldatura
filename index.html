@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#16191d">
+  <title>Simulatore VR di saldatura – IISS G. Salvemini</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #16191d; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #eef2f6; }
+    canvas { display: block; }
+    #overlay { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 16px; padding: 14px 20px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75)); }
+    #vr { font-size: 18px; font-weight: 700; padding: 12px 26px; border-radius: 10px; border: 2px solid #ff8a2a; background: #ff8a2a; color: #1a1206; cursor: pointer; }
+    #vr:disabled { background: #333a42; border-color: #4a535d; color: #8a96a3; cursor: default; }
+    #msg { font-size: 15px; color: #c4ccd4; }
+    #keys { margin-left: auto; font-size: 13px; color: #8a96a3; text-align: right; line-height: 1.4; }
+    body.in-vr #overlay { display: none; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #16191d; font-size: 20px; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="loading">Caricamento del simulatore…</div>
+  <div id="overlay">
+    <button id="vr">Entra in VR</button>
+    <span id="msg">Verifica del visore…</span>
+    <span id="keys">Anteprima su PC: mouse = torcia · clic/Spazio = arco · rotella = distanza<br>Q/E inclinazione avanzamento · Z/C laterale · F bacchetta · H maschera</span>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
